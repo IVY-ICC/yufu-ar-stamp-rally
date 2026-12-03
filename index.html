@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1e2761">
+<title>由布市ARスタンプラリー</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js"></script>
+</head>
+<body class="page">
+<div class="rotate"><div class="ic">📱</div>iPadを 横向きに してね</div>
+<div class="top"><span>由布市ARスタンプラリー</span><span id="gradeLabel"></span></div>
+<div class="wrap">
+
+  <!-- 学年がわからないとき(QRコードからでないとき) -->
+  <section id="pick" class="screen" hidden>
+    <div class="main center">
+      <div class="card pick-card">
+        <h2>学年をえらんでね</h2>
+        <p class="note">ふつうは、QRコードをよみとると自動で決まります。</p>
+        <div class="row">
+          <button class="btn" data-g="5">5年生</button>
+          <button class="btn" data-g="6">6年生</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C-02 ストーリー -->
+  <section id="story" class="screen" hidden>
+    <div class="main">
+      <div class="card imgcard"><img src="assets/img/chest.jpg" alt="開かずの箱"></div>
+      <div class="card story">
+        <p>ある日、私は小学校の体育館倉庫を片付けていた。</p>
+        <p>すると、倉庫の奥から、埃をかぶった「開かずの箱」を見つけた。箱には五つのダイヤルがついており、耳を近づけると、中から「カシャカシャ」と何かが動くような小さな音が聞こえてくる。</p>
+        <p>箱の横には一枚の紙が置かれており、短い文章が記されていた。</p>
+        <p class="quote">「五つの謎を解き、この箱を開けよ」</p>
+        <p>いったい、この箱の中には何が入っているのだろうか？</p>
+        <p>さあ、君たちも一緒に五つの謎を解き、この不思議な箱を開けてみよう！</p>
+      </div>
+    </div>
+    <div class="nav"><span class="back"></span><button class="btn" id="toHowto">次へ</button></div>
+  </section>
+
+  <!-- C-03 冒険の進め方 -->
+  <section id="howto" class="screen" hidden>
+    <div class="main">
+      <div class="card howto">
+        <p class="eyebrow">HOW TO PLAY</p>
+        <h2>冒険の進め方</h2>
+        <ol class="steps">
+          <li><div class="no">1</div><div><b>問題を解いて、謎解きスポットに行こう。</b><span>問題の答えの場所へ移動しよう。問題はQRコードの隣にあるよ。</span></div></li>
+          <li><div class="no">2</div><div><b>謎解きスポットにあるARマーカーを読み取ろう。</b><span>表示されるARクイズに挑戦しよう。正解したら、壁にある紙の問題を解き、次の場所へ行こう。</span></div></li>
+          <li><div class="no">3</div><div><b>文字を集めよう。</b><span>正解するとスタンプと文字がもらえるよ。すべての謎を解き明かそう。</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="nav"><button class="btn back" id="backStory">戻る</button><button class="btn" id="toStart">次へ</button></div>
+  </section>
+
+  <!-- C-04 スタート画面 -->
+  <section id="start" class="screen" hidden>
+    <div class="main">
+      <div class="card start-left">
+        <img class="hero" src="assets/img/chest.jpg" alt="開かずの箱">
+        <div class="banner">5つの謎を解いて<br>『開かずの箱』を開けよう！</div>
+        <div>
+          <div class="progress"><span>冒険の進みぐあい</span><b id="count">0 / 5</b></div>
+          <div class="bar"><i id="fill"></i></div>
+        </div>
+        <div>
+          <p class="eyebrow" style="text-align:center">集めた文字</p>
+          <div class="slots" id="slots"></div>
+        </div>
+      </div>
+      <div class="start-right">
+        <p class="eyebrow">探検スポット</p>
+        <div id="spots"></div>
+        <p class="note" id="next"></p>
+      </div>
+    </div>
+    <div class="nav"><button class="btn back" id="backHowto">戻る</button><button class="btn gold" id="openBox" disabled>箱をあける</button></div>
+  </section>
+
+</div>
+<script src="js/index.js"></script>
+</body>
+</html>

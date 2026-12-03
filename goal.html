@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>由布市ARスタンプラリー</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js"></script>
+</head>
+<body class="page">
+<div class="rotate"><div class="ic">📱</div>iPadを 横向きに してね</div>
+<div class="top"><span>由布市ARスタンプラリー</span><span id="gradeLabel"></span></div>
+<div class="wrap">
+  <!-- C-07-1 文字をならべる(ダイヤル) -->
+  <section id="dial" class="screen" hidden>
+    <div class="main">
+      <div class="card imgcard" style="flex-basis:32%"><img src="assets/img/chest.jpg" alt="開かずの箱"></div>
+      <div class="card gcard">
+        <h2>集めた5つの文字を ならべて、<br>箱の ダイヤルを あわせよう！</h2>
+        <div id="pk"></div>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+    <div class="nav"><a class="btn back" id="back" href="index.html">戻る</a><button class="btn gold" id="open" disabled>ひらく</button></div>
+  </section>
+  <!-- C-07-2 箱が開く -->
+  <section id="opened" class="screen" hidden>
+    <div class="main">
+      <div class="card imgcard"><img class="open-img" src="assets/img/chest.jpg" alt="ひらいた箱"></div>
+      <div class="card gcard">
+        <div class="big">箱が ひらいたよ！</div>
+        <p style="font-weight:800;font-size:1.2em">5つの謎を 解いた みんなの<br>ぼうけん成功！</p>
+      </div>
+    </div>
+    <div class="nav"><span class="back"></span><a class="btn" href="index.html">スタート画面へ</a></div>
+  </section>
+  <section id="lock" class="screen" hidden>
+    <div class="main center"><div class="card pick-card"><h2>まだ 箱は あけられないよ</h2><p>5つの謎を すべて 解こう。</p></div></div>
+    <div class="nav"><a class="btn back" href="index.html">戻る</a><span class="back"></span></div>
+  </section>
+</div>
+<script src="js/goal.js"></script>
+</body>
+</html>
