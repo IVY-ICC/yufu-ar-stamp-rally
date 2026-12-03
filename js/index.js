@@ -38,6 +38,10 @@
       row.innerHTML = '<span class="n">スポット' + (i + 1) + '</span>' +
         '<span class="t">' + App.esc(title) + '<small>' + App.esc(sub) + '</small></span>' +
         '<span class="st">' + (done ? App.esc(App.LETTERS[n]) : (now ? "▶" : "🔒")) + '</span>';
+      if (now) {   // いま進める謎は、タップすると 謎の部屋(ARマーカーを読む画面)がひらく
+        row.style.cursor = "pointer";
+        row.addEventListener("click", () => { location.href = "room.html?n=" + n + (App.DEBUG ? "&debug=1" : ""); });
+      }
       $("spots").appendChild(row);
     });
 
