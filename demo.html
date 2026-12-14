@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1e2761">
+<title>ARの れんしゅう</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.two{flex:1;min-height:0;display:flex;gap:2vw}
+.two>.card{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.two h3{margin:.2em 0;font-size:clamp(22px,4.2vh,36px);line-height:1.3}
+.two .qr{border-color:#2b6fe0;background:#eef5fd}.two .qr h3{color:#2b6fe0}
+.two .ar{border-color:var(--green);background:#eaf7ef}.two .ar h3{color:var(--green-d)}
+.two .look{font-weight:800;color:var(--muted);margin:0}
+.two .say{font-size:1.3em;font-weight:800;line-height:1.6;margin:.4em 0 0}
+.dev{position:relative;align-self:center;margin:1vh 0;padding:1.6vh;border:.9vh solid #222;border-radius:2.4vh;background:#fff}.dev img{height:24vh!important;width:24vh!important;margin:0!important;border:0!important;display:block}.two img{height:30vh;width:30vh;object-fit:contain;align-self:center;background:#fff;border:2px solid #222;margin:1vh 0}
+.two img.mk{object-fit:cover;object-position:center 40%}
+.flow{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1.6vw}
+.flow li{background:#fff;border:2px solid var(--line);border-radius:18px;padding:1.4vh 1.2vw;display:flex;flex-direction:column;gap:.6vh}
+.flow .no{width:clamp(34px,6vh,48px);height:clamp(34px,6vh,48px);border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,3.2vh,26px)}
+.flow b{font-size:1.18em;word-break:keep-all;line-height:1.4}.flow span{word-break:keep-all;color:var(--muted);font-size:.95em;line-height:1.55}.flow li{flex-direction:row;align-items:center;gap:1.2vw}.flow .ico{flex:0 0 auto}.flow .ico svg{height:12vh;width:12vh;display:block}.flow .tx{display:flex;flex-direction:column;gap:.6vh;min-width:0}
+.ng{color:var(--red)}
+.tips{margin:0;padding-left:1.2em;text-align:left}.tips{list-style:none;padding:0}.tips li{display:flex;align-items:center;gap:1.2vw;margin:.5em 0;font-weight:700;font-size:1.12em;line-height:1.55}.tips .ti{flex:0 0 auto}.tips .ti svg{height:9.5vh;width:9.5vh;display:block}
+.try{flex:1;min-height:0;display:flex;gap:2.5vw}
+.try .pic{flex:0 0 32%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.try .pic img{height:100%;max-height:56vh;max-width:100%;object-fit:contain;border-radius:12px;box-shadow:var(--shadow)}
+.try .txt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
+.try .txt h2{font-size:clamp(24px,4.4vh,38px)}
+#arView{position:fixed;inset:0;z-index:50;background:#000}
+#arc{position:absolute;inset:0;z-index:1;overflow:hidden}
+#gl{position:absolute;inset:0;z-index:5;width:100%;height:100%;touch-action:none}
+#qbox{position:absolute;z-index:8;left:50%;top:42px;transform:translateX(-50%);width:min(86vw,720px);background:rgba(255,250,240,.96);border-radius:18px;
+  padding:1.2vh 2vw;text-align:center;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#qbox .cnt{color:var(--green-d);font-size:1.15em}
+#choices{position:absolute;z-index:9;left:3vw;right:3vw;bottom:calc(2vh + env(safe-area-inset-bottom));display:none;gap:2vw;grid-auto-flow:column;grid-auto-columns:1fr}
+#choices.show{display:grid}
+#choices .choice{border:3px solid #fff;background:#fff;border-radius:18px;min-height:14vh;font-size:clamp(20px,4vh,32px);font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#choices .choice.bad{background:#ffe5e2;border-color:#f09a92}#choices .choice.ok{background:#d7f3e2;border-color:#45b87a}
+.arhead{position:absolute;z-index:8;left:0;right:0;top:0;padding:6px 2.5vw;color:#fff;font-size:13px;background:linear-gradient(rgba(0,0,0,.65),transparent);pointer-events:none}
+.arhint{position:absolute;z-index:8;left:0;right:0;bottom:0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;text-align:center;font-weight:700;font-size:clamp(16px,2.8vh,22px);pointer-events:none}
+.arhint span{display:inline-block;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);border-radius:22px;padding:8px 22px}
+.armsg{position:absolute;z-index:12;inset:0;display:flex;align-items:center;justify-content:center;padding:4vw}
+.armsg .box{width:min(86vw,640px);background:rgba(255,250,240,.97);border-radius:22px;padding:3vh 3vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:1.6vh}
+.armsg .stamp{width:min(34vh,30vw);margin:0 auto}
+.daishi{text-align:center;width:min(760px,90vw);background:#fffdf5;border:3px solid #cdbb8a;position:relative}
+.hanko{width:min(38vh,32vw);aspect-ratio:1;margin:1vh auto;border:.9vh solid #d0342c;border-radius:50%;color:#d0342c;display:flex;align-items:center;justify-content:center;transform:rotate(-9deg);opacity:.92}
+.hanko .in{width:84%;height:84%;border:.4vh solid #d0342c;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4vh}
+.hanko b{white-space:nowrap;font-size:clamp(20px,4.2vh,36px);line-height:1.15;font-weight:900;letter-spacing:.05em}
+.hanko .s1{font-size:clamp(12px,2.2vh,20px);letter-spacing:.2em}
+.hanko.push{animation:push .7s ease-out both}
+@keyframes push{0%{transform:rotate(-9deg) scale(.4);opacity:0}55%{transform:rotate(-9deg) scale(1.12);opacity:1}78%{transform:rotate(-9deg) scale(.96)}100%{transform:rotate(-9deg) scale(1);opacity:.92}}
+.msg2{min-height:1.4em;font-weight:800;color:var(--red);text-align:center;margin:0}
+</style>
+</head>
+<body class="page">
+<div class="rotate"><div class="ic">📱</div>iPadを 横向きに してね</div>
+<div class="top"><span>ARの れんしゅう</span><span id="pg"></span></div>
+<div class="wrap">
+
+  <!-- 1 ARってなに? -->
+  <section class="screen" data-s="1" hidden>
+    <div class="main" style="flex-direction:column">
+      <h2 style="margin:0;text-align:center">QRコードと ARは ちがうよ!</h2>
+      <div class="two">
+        <div class="card qr"><p class="look">四角い 白黒の もよう</p><h3>QRコード</h3><div class="dev"><img src="assets/img/demo-qr.png" alt="QRコード"></div>
+          <p class="say">読み取ると<br>「ページ」が ひらく<br>(さいしょの 入口)</p></div>
+        <div class="card ar"><p class="look">イラストや しゃしん</p><h3>ARマーカー</h3><div class="dev"><img class="mk" src="assets/img/demo-marker.jpg" alt="ARマーカー"></div>
+          <p class="say">カメラに うつすと<br>「画面の 中に」なぞが 出てくる<br>(部屋で つかう)</p></div>
+      </div>
+    </div>
+    <div class="nav"><span class="back"></span><button class="btn" data-next>次へ</button></div>
+  </section>
+
+  <!-- 2 ながれ -->
+  <section class="screen" data-s="2" hidden>
+    <div class="main" style="flex-direction:column">
+      <h2 style="margin:0">スタンプラリーの ながれ</h2>
+      <ol class="flow">
+        <li><div class="ico"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="8" width="68" height="84" rx="9" fill="#fff"/><rect x="30" y="24" width="12" height="12" fill="#222"/><rect x="58" y="24" width="12" height="12" fill="#222"/><rect x="30" y="52" width="12" height="12" fill="#222"/><rect x="58" y="54" width="6" height="6" fill="#222" stroke="none"/><rect x="68" y="54" width="6" height="6" fill="#222" stroke="none"/><rect x="58" y="66" width="6" height="6" fill="#222" stroke="none"/><rect x="48" y="44" width="5" height="5" fill="#222" stroke="none"/><circle cx="50" cy="85" r="2" fill="#222"/></svg></div><div class="tx"><div class="no">1</div><b>QRコードを 読み取る</b><span>学年の ページが ひらくよ。</span></div></li>
+        <li><div class="ico"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="10" width="54" height="78" rx="4" fill="#fff"/><path d="M30 28h34M30 40h34M30 52h22" stroke="#2e8b57"/><text x="46" y="78" font-size="22" font-weight="900" fill="#d0342c" stroke="none" text-anchor="middle">？</text><path d="M66 70l20-30 7 5-20 30-9 4z" fill="#e8b44a"/></svg></div><div class="tx"><div class="no">2</div><b>紙の もんだいを とく</b><span>答えが、いく場所に なるよ。</span></div></li>
+        <li><div class="ico"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="8" width="68" height="84" rx="9" fill="#fff"/><path d="M28 30v-8h8M72 30v-8h-8M28 70v8h8M72 70v8h-8" stroke="#2e8b57" stroke-width="6"/><ellipse cx="50" cy="42" rx="9" ry="14" fill="#222"/><path d="M50 56v14" stroke-width="5"/><ellipse cx="38" cy="50" rx="7" ry="11" fill="#222" transform="rotate(-30 38 50)"/><ellipse cx="62" cy="50" rx="7" ry="11" fill="#222" transform="rotate(30 62 50)"/></svg></div><div class="tx"><div class="no">3</div><b>ARマーカーを 読み取る</b><span>その場所に はってある イラストを、カメラで みよう。</span></div></li>
+        <li><div class="ico"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="12" width="68" height="76" rx="9" fill="#fff"/><circle cx="44" cy="48" r="9" stroke="#2e8b57"/><circle cx="44" cy="48" r="17" stroke="#2e8b57" stroke-dasharray="4 5"/><path d="M52 58l24 14c5 3 3 10-3 9l-6-1-10 9-13-26z" fill="#e8b44a"/></svg></div><div class="tx"><div class="no">4</div><b>画面の なぞを とく</b><span>ゆびで うごかして、答えを えらぼう。</span></div></li>
+        <li><div class="ico"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="38" stroke="#d0342c" stroke-width="6" fill="#fff"/><circle cx="50" cy="50" r="30" stroke="#d0342c" stroke-width="2.5"/><text x="50" y="64" font-size="40" font-weight="900" fill="#d0342c" stroke="none" text-anchor="middle">ス</text></svg></div><div class="tx"><div class="no">5</div><b>文字を もらう</b><span>せいかいすると、スタンプと 文字が もらえるよ。</span></div></li>
+        <li><div class="ico"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 50h76v38H12z" fill="#fff"/><path d="M12 50c0-24 76-24 76 0" fill="#fff"/><rect x="42" y="42" width="16" height="18" rx="3" fill="#e8b44a"/><path d="M12 62h76"/><path d="M50 8v8M24 16l5 6M76 16l-5 6" stroke="#e8b44a" stroke-width="5"/></svg></div><div class="tx"><div class="no">6</div><b>5つ 集めて 箱を あける</b><span>集めた 文字を ならべて、言葉を つくろう。</span></div></li>
+      </ol>
+    </div>
+    <div class="nav"><button class="btn back" data-prev>戻る</button><button class="btn" data-next>次へ</button></div>
+  </section>
+
+  <!-- 3 ちゅうい -->
+  <section class="screen" data-s="3" hidden>
+    <div class="main" style="flex-direction:column">
+      <h2 style="margin:0">ARマーカーを 読み取る コツ</h2>
+      <div class="two">
+        <div class="card" style="text-align:left;justify-content:flex-start">
+          <p class="eyebrow">気をつけよう</p>
+          <ul class="tips">
+            <li><span class="ti"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="10" width="46" height="66" rx="4" fill="#fff"/><path d="M32 28h26M32 40h26M32 52h16" stroke="#2e8b57"/><circle cx="70" cy="70" r="20" fill="#fff" stroke="#d0342c" stroke-width="6"/><path d="M60 60l20 20M80 60L60 80" stroke="#d0342c" stroke-width="6"/></svg></span><span><span class="ng">紙の もんだい</span>は、カメラで 読み取らないよ。</span></li>
+            <li><span class="ti"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="14" width="64" height="64" fill="#fff"/><rect x="22" y="22" width="48" height="48" stroke-width="3"/><ellipse cx="46" cy="44" rx="7.2" ry="11.200000000000001" fill="#222"/><ellipse cx="36.4" cy="50.4" rx="5.6000000000000005" ry="8.8" fill="#222" transform="rotate(-30 36.4 50.4)"/><ellipse cx="55.6" cy="50.4" rx="5.6000000000000005" ry="8.8" fill="#222" transform="rotate(30 55.6 50.4)"/><circle cx="74" cy="72" r="20" fill="#fff" stroke="#2e8b57" stroke-width="6"/><path d="M63 72l8 8 14-16" stroke="#2e8b57" stroke-width="7"/></svg></span><span>読み取るのは、<b>イラストの ARマーカー</b>だよ。</span></li>
+            <li><span class="ti"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="52" r="34" fill="#fff"/><path d="M44 30v24l16 8" stroke="#222"/><path d="M70 66l20-30 7 5-20 30-9 4z" fill="#e8b44a"/></svg></span><span>もんだいは、その場で とこう。写真を とって あとで、は なしだよ。</span></li>
+          </ul>
+        </div>
+        <div class="card" style="text-align:left;justify-content:flex-start">
+          <p class="eyebrow">うまく 読み取る コツ</p>
+          <ul class="tips">
+            <li><span class="ti"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="8" width="72" height="84" rx="9" fill="#fff"/><rect x="30" y="26" width="40" height="40" stroke="#2e8b57" stroke-width="4" stroke-dasharray="5 5"/><ellipse cx="50" cy="44" rx="4.95" ry="7.700000000000001" fill="#222"/><ellipse cx="43.4" cy="48.4" rx="3.8500000000000005" ry="6.050000000000001" fill="#222" transform="rotate(-30 43.4 48.4)"/><ellipse cx="56.6" cy="48.4" rx="3.8500000000000005" ry="6.050000000000001" fill="#222" transform="rotate(30 56.6 48.4)"/></svg></span><span>イラストを、画面の <b>はんぶんくらい</b>の 大きさに しよう。</span></li>
+            <li><span class="ti"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="30" width="26" height="44" rx="5" fill="#fff"/><rect x="72" y="34" width="22" height="36" fill="#fff"/><path d="M36 52h32M36 52l8-7M36 52l8 7M68 52l-8-7M68 52l-8 7" stroke="#2e8b57" stroke-width="5"/><text x="50" y="40" font-size="14" font-weight="900" fill="#222" stroke="none" text-anchor="middle">20-40cm</text></svg></span><span>20〜40cm くらい はなれて みよう。</span></li>
+            <li><span class="ti"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="17" fill="#e8b44a"/><path d="M50 12v12M50 76v12M12 50h12M76 50h12M23 23l8 8M69 69l8 8M77 23l-8 8M31 69l-8 8" stroke="#e8b44a" stroke-width="6"/></svg></span><span>明るい ところで、ひかりが イラストに うつりこまない ように しよう。</span></li>
+            <li><span class="ti"><svg class="ic" viewBox="0 0 100 100" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="10" width="52" height="80" rx="9" fill="#fff"/><path d="M14 40c-6 10-6 20 0 30M86 40c6 10 6 20 0 30" stroke="#2e8b57" stroke-width="5"/><circle cx="50" cy="50" r="8" stroke="#2e8b57"/></svg></span><span>うごかないように、そっと もとう。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><button class="btn back" data-prev>戻る</button><button class="btn" data-next>次へ</button></div>
+  </section>
+
+  <!-- 4 れんしゅう -->
+  <section class="screen" data-s="4" hidden>
+    <div class="main try">
+      <div class="pic"><img src="assets/img/demo-marker.jpg" alt="れんしゅうの ARマーカー"></div>
+      <div class="card txt">
+        <p class="eyebrow">れんしゅう</p>
+        <h2>この イラストを、カメラで 読み取ろう</h2>
+        <p style="font-size:1.15em">ポスターに ある この イラストを、iPadの カメラに うつしてね。うまく 読み取れたら、画面の 中に なぞが 出てくるよ。</p>
+        <button class="btn gold" id="startAR">カメラを つかう</button>
+        <button class="btn sub small" id="skipAR">カメラが つかえない ときは、ここ</button>
+      </div>
+    </div>
+    <div class="nav"><button class="btn back" data-prev>戻る</button><span class="back" style="flex:1"></span></div>
+  </section>
+
+  <!-- 5 おわり -->
+  <section class="screen" data-s="5" hidden>
+    <div class="main center">
+      <div class="card daishi">
+        <p class="eyebrow">れんしゅう おわり</p>
+        <div class="hanko" id="hanko"><div class="in"><span class="s1">★ ★ ★</span><b>よく<br>できました</b><span class="s1">★ ★ ★</span></div></div>
+        <p class="note" style="font-size:1.05em">ARの つかいかたが わかったね。<br>本番は、QRコードを 読み取って はじめよう。</p>
+        <div class="nav" style="margin-top:1.4vh"><button class="btn back" id="again">もういちど</button><span style="flex:1"></span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- AR(れんしゅう) -->
+<div id="arView" hidden>
+  <div id="arc"></div>
+  <canvas id="gl" hidden></canvas>
+  <div class="arhead">ARの れんしゅう</div>
+  <div id="qbox" hidden><span id="qt">ほうれんそうを 3たば ぬいてみよう!<br>ゆびで タップしてね</span><br><span class="cnt" id="cnt">ぬいた数：0 / 3</span></div>
+  <div class="arhint" id="arhint"><span id="arhintText">れんしゅうの イラストに カメラを むけてね</span></div>
+  <div id="choices"><button class="choice" data-v="6">6つ</button><button class="choice" data-v="3">3つ</button><button class="choice" data-v="9">9つ</button></div>
+  <button class="floatBack" id="arBack">戻る</button>
+  <div class="armsg" id="armsg" hidden><div class="box" id="armsgBox"></div></div>
+</div>
+<script src="js/demo.js"></script>
+</body>
+</html>
