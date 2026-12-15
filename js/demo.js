@@ -6,13 +6,13 @@
   function go(n) {
     cur = n;
     secs.forEach(s => s.hidden = Number(s.dataset.s) !== n);
-    $("pg").textContent = n < 5 ? n + " / 4" : "おわり";
+    $("pg").textContent = "";
     if (n === 5) { const h = $("hanko"); h.classList.remove("push"); void h.offsetWidth; setTimeout(() => h.classList.add("push"), 350); }
   }
   document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => go(cur + 1)));
   document.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => go(cur - 1)));
-  $("again").addEventListener("click", () => go(1));
-  go(1);
+  $("again").addEventListener("click", () => go(4));
+  go(4);
 
   /* ---------- AR ---------- */
   const view = $("arView"), arc = $("arc"), gl = $("gl");
@@ -49,6 +49,8 @@
     });
   }
   $("startAR").addEventListener("click", startAR);
+  // QRで ひらいたら、すぐ カメラを 起動する(つかえない ときは ボタンで)
+  setTimeout(startAR, 300);
   // カメラが使えないとき:ARを使わずに、なぞだけ 体験する
   $("skipAR").addEventListener("click", () => { openView(); $("arhint").hidden = true; arc.style.background = "linear-gradient(160deg,#3a5a45,#1c2f26)"; beginGame(); });
 
